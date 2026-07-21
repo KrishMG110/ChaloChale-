@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChaloChale - Your Travel Companion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6b35;
+      --secondary-color: #004e89;
+      --accent-color: #f7c59f;
+      --dark-color: #1a1a2e;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    
+    .navbar {
+      background: linear-gradient(135deg, var(--secondary-color), var(--dark-color)) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .navbar-brand {
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+    
+    .btn-warning {
+      background-color: var(--primary-color);
+      border: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .btn-warning:hover {
+      background-color: #e55a2b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(255,107,53,0.3);
+    }
+    
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+      filter: brightness(0.85);
+    }
+    
+    .carousel-caption {
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+    .carousel-caption h5 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    .carousel-caption p {
+      font-size: 1.2rem;
+    }
+    
+    .section-title {
+      color: var(--secondary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    .destination-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .destination-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    
+    .destination-card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .package-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .package-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .package-card img {
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .price-tag {
+      background: var(--primary-color);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    
+    .btn-primary {
+      background-color: var(--secondary-color);
+      border: none;
+      font-weight: 600;
+    }
+    
+    .btn-primary:hover {
+      background-color: #003d6b;
+    }
+    
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+    }
+    
+    .modal-header {
+      background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+      color: white;
+      border-radius: 15px 15px 0 0;
+    }
+    
+    .btn-close {
+      filter: brightness(0) invert(1);
+    }
+    
+    .form-control, .form-select {
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      padding: 12px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(255,107,53,0.25);
+    }
+    
+    footer {
+      background: linear-gradient(135deg, var(--dark-color), var(--secondary-color)) !important;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body> 
+ <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fas fa-plane-departure me-2"></i>ChaloChale
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-home me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destination.html"><i class="fas fa-map-marker-alt me-1"></i>Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Packages.html"><i class="fas fa-suitcase me-1"></i>Packages</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Booking.html"><i class="fas fa-calendar-check me-1"></i>Booking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </li>
+      </ul>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-warning" onclick="window.location.href='login.html'">Login</button>
+        <button type="button" class="btn btn-outline-light" onclick="window.location.href='signup.html'">Sign Up</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active" data-bs-interval="4000">
+      <img src="images/beach2.avif" class="d-block w-100" alt="Beautiful Beach">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Explore Paradise Beaches</h5>
+        <p>Discover pristine coastlines and crystal clear waters. Your perfect beach getaway awaits!</p>
+        <button class="btn btn-warning mt-2">Explore Now</button>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="4000">
+      <img src="images/mountains.avif" class="d-block w-100" alt="Majestic Mountains">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Conquer Mighty Mountains</h5>
+        <p>Experience breathtaking views and adventurous treks. Nature's grandeur calls you!</p>
+        <button class="btn btn-warning mt-2">Start Adventure</button>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="4000">
+      <img src="images/taj.avif" class="d-block w-100" alt="Historic Monuments">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Witness Historic Wonders</h5>
+        <p>Step back in time and explore magnificent monuments. History comes alive!</p>
+        <button class="btn btn-warning mt-2">Discover Heritage</button>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<section class="py-5">
+  <div class="container">
+    <h3 class="text-center section-title">Why Choose ChaloChale</h3>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="fas fa-dollar-sign feature-icon"></i>
+          <h4>Best Prices</h4>
+          <p class="text-muted">Competitive rates with no hidden charges. Get the best value for your money.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="fas fa-shield-alt feature-icon"></i>
+          <h4>Safe Travel</h4>
+          <p class="text-muted">Your safety is our priority. Verified partners and secure bookings guaranteed.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="fas fa-headset feature-icon"></i>
+          <h4>24/7 Support</h4>
+          <p class="text-muted">Round-the-clock customer support. We're here whenever you need us.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="fas fa-star feature-icon"></i>
+          <h4>Top Rated</h4>
+          <p class="text-muted">Highly rated by thousands of happy travelers. Excellence is our standard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="text-center section-title">Popular Destinations</h3>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card destination-card h-100">
+          <img src="images/river.jpeg" class="card-img-top" alt="Riverside Paradise">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Riverside Paradise</h5>
+              <span class="price-tag">₹15,999</span>
+            </div>
+            <p class="card-text text-muted">Experience serene riverside views with adventure activities and peaceful retreats.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted"><i class="fas fa-clock me-2"></i>3 Days</small>
+              <a href="#" class="btn btn-primary btn-sm">Explore <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card destination-card h-100">
+          <img src="images/fort.avif" class="card-img-top" alt="Historic Fort">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Historic Fort</h5>
+              <span class="price-tag">₹12,499</span>
+            </div>
+            <p class="card-text text-muted">Explore ancient architecture and rich heritage at magnificent fort destinations.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted"><i class="fas fa-clock me-2"></i>2 Days</small>
+              <a href="#" class="btn btn-primary btn-sm">Explore <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card destination-card h-100">
+          <img src="images/taj2.png" class="card-img-top" alt="Taj Mahal">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Taj Mahal</h5>
+              <span class="price-tag">₹18,999</span>
+            </div>
+            <p class="card-text text-muted">Witness the symbol of eternal love. A UNESCO World Heritage site experience.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted"><i class="fas fa-clock me-2"></i>2 Days</small>
+              <a href="#" class="btn btn-primary btn-sm">Explore <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h3 class="text-center section-title">Featured Packages</h3>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card package-card h-100">
+          <img src="images/beache.avif" class="card-img-top" alt="Goa Beach Package">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Goa Beach Paradise</h5>
+              <span class="badge bg-success">Popular</span>
+            </div>
+            <h6 class="card-subtitle mb-3 text-muted"><i class="fas fa-calendar-alt me-2"></i>5 Days / 4 Nights</h6>
+            <ul class="list-unstyled text-muted small mb-3">
+              <li><i class="fas fa-check text-success me-2"></i>Beachside Resort Stay</li>
+              <li><i class="fas fa-check text-success me-2"></i>Water Sports Activities</li>
+              <li><i class="fas fa-check text-success me-2"></i>Local Sightseeing</li>
+              <li><i class="fas fa-check text-success me-2"></i>All Meals Included</li>
+            </ul>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 mb-0 text-primary">₹24,999</span>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card package-card h-100">
+          <img src="images/mountains2.avif" class="card-img-top" alt="Mountain Adventure">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Mountain Adventure</h5>
+              <span class="badge bg-warning text-dark">Adventure</span>
+            </div>
+            <h6 class="card-subtitle mb-3 text-muted"><i class="fas fa-calendar-alt me-2"></i>6 Days / 5 Nights</h6>
+            <ul class="list-unstyled text-muted small mb-3">
+              <li><i class="fas fa-check text-success me-2"></i>Trekking Expeditions</li>
+              <li><i class="fas fa-check text-success me-2"></i>Camping Experience</li>
+              <li><i class="fas fa-check text-success me-2"></i>Bonfire Nights</li>
+              <li><i class="fas fa-check text-success me-2"></i>Professional Guide</li>
+            </ul>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 mb-0 text-primary">₹19,999</span>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card package-card h-100">
+          <img src="images/fort.avif" class="card-img-top" alt="Heritage Tour">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0">Heritage Tour</h5>
+              <span class="badge bg-info">Cultural</span>
+            </div>
+            <h6 class="card-subtitle mb-3 text-muted"><i class="fas fa-calendar-alt me-2"></i>4 Days / 3 Nights</h6>
+            <ul class="list-unstyled text-muted small mb-3">
+              <li><i class="fas fa-check text-success me-2"></i>Monument Visits</li>
+              <li><i class="fas fa-check text-success me-2"></i>Heritage Walks</li>
+              <li><i class="fas fa-check text-success me-2"></i>Local Cuisine</li>
+              <li><i class="fas fa-check text-success me-2"></i>Cultural Shows</li>
+            </ul>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 mb-0 text-primary">₹16,499</span>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+     <div class="row">
+      <div class="col">
+        <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">Fullname</label>
+  <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="enter your name">
+</div>
+      </div>
+      <div class="col">
+        <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">Email address</label>
+  <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+</div>
+      </div>
+
+     </div>
+
+     <div class="row">
+      <div class="col">
+          <label for="exampleFormControlInput1" class="form-label">Select destination</label>
+          <select class="form-select" aria-label="Default select example">
+  <option selected>agra</option>
+  <option value="1">gao</option>
+  <option value="2">raigad</option>
+  <option value="3">rajasthan</option>
+</select>
+
+      </div>
+      <div class="col">
+              <label for="exampleFormControlInput1" class="form-label">date</label>
+              <input type="date" class="form-control" id="exampleFormControlInput1">
+
+      </div>
+
+     </div>
+     <div class="row">
+      <div class="col">
+        <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">number of people</label>
+  <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="enter no of people">
+</div>
+      </div>
+     </div>
+     <div class="row">
+      <div class="col">
+        <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">message</label>
+  <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="any special request?">
+</div>
+      </div>
+     </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success w-100">submit booking request</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="text-white text-center py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold"><i class="fas fa-plane-departure me-2"></i>ChaloChale</h5>
+        <p class="small text-muted">Your trusted travel partner for unforgettable journeys. Explore the world with confidence.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold">Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Packages</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold">Connect With Us</h5>
+        <div class="d-flex justify-content-center gap-3 mb-3">
+          <a href="#" class="text-white fs-4"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white fs-4"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white fs-4"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="small text-muted"><i class="fas fa-envelope me-2"></i>info@chalochale.com</p>
+        <p class="small text-muted"><i class="fas fa-phone me-2"></i>+91 98765 43210</p>
+      </div>
+    </div>
+    <hr class="my-3">
+    <p class="mb-0 small">© 2026 ChaloChale Travel App. All rights reserved. | Designed with Bootstrap 5</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
